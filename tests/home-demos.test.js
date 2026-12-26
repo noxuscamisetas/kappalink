@@ -33,3 +33,36 @@ test('all four demos and their local links/assets are included in restricted Net
  const headers=fs.readFileSync(path.join(root,'_headers'),'utf8');for(const dir of ['joalheria','academia','demos'])assert(headers.includes('/'+dir+'/*\n  Content-Security-Policy:'));
  for(const folder of ['festalindapersonalizados','noxuscamisetas'])assert(!fs.existsSync(path.join(root,folder,'pedido.html')),'Real order forms must not be deployed in preview');
 });
+
+test('each new segment has safe local interactive choices, accessible labels and preview assets',()=>{
+ const root=path.resolve('dist-netlify-preview'),home=fs.readFileSync(path.join(root,'index.html'),'utf8');
+ for(const [slug,asset] of [['nutricionista','nutri'],['imoveis','imoveis'],['carros','carros']]){
+  const file='demos/'+slug+'/index.html',html=fs.readFileSync(path.join(root,file),'utf8');
+  assert(home.includes('/'+file));assert.match(html,/noindex,nofollow/);assert.match(html,/Demonstração fictícia/);
+  assert.equal((html.match(/<fieldset>/g)||[]).length,3);
+  assert.match(html,/id="segmentForm"/);assert.match(html,/id="segmentSummary"/);assert.match(html,/id="segmentCopy"/);assert.match(html,/Nada será enviado/);
+  assert.doesNotMatch(html,/wa\.me|mailto:|https?:\/\/|<textarea|type="text"/i);
+  for(const [,href] of html.matchAll(/(?:href|src)="([^"]+)"/g)){
+   if(href.startsWith('#'))continue;
+   const local=href.split('#')[0],target=local.startsWith('/')?path.join(root,local):path.resolve(root,'demos',slug,local);
+   assert(target.startsWith(root));assert(fs.existsSync(target),file+' -> '+href);
+  }
+  assert(fs.statSync(path.join(root,'assets','hero-'+asset+'.webp')).size<250000);
+ }
+ const vercel=JSON.parse(fs.readFileSync('vercel.json','utf8'));
+ const route=vercel.routes.find(r=>r.src?.startsWith('^/demos/'));
+ for(const slug of ['nutricionista','imoveis','carros'])assert(new RegExp(route.src).test('/demos/'+slug+'/index.html'));
+ assert.match(route.headers['Content-Security-Policy'],/connect-src 'none'/);
+});
+test('new segment form prepares and copies a message locally without sending',async()=>{
+ const summary={},status={},listeners={},values={};let copied='',valid=false;
+ const form={addEventListener:(event,fn)=>listeners[event]=fn,reportValidity:()=>valid};
+ const document={body:{dataset:{intro:'Olá! Gostaria de consultar opções de veículos.',finish:'Podemos combinar o próximo passo?'}},getElementById:id=>({segmentForm:form,segmentSummary:summary,segmentStatus:status,segmentCopy:{addEventListener:(event,fn)=>listeners.copy=fn}}[id])};
+ vm.runInNewContext(fs.readFileSync('public/demos/segmentos.js','utf8'),{document,FormData:class{entries(){return Object.entries(values);}},navigator:{clipboard:{writeText:async text=>{copied=text;}}}});
+ assert.match(summary.textContent,/Escolha as opções/);
+ values.Categoria='SUV';listeners.change();assert.match(summary.textContent,/Categoria: SUV/);
+ await listeners.copy();assert.equal(copied,'');assert.match(status.textContent,/cada grupo/);
+ values.Preferência='Seminovo';values.Interesse='Solicitar test-drive';valid=true;listeners.change();await listeners.copy();
+ assert.match(copied,/Preferência: Seminovo/);assert.match(copied,/Interesse: Solicitar test-drive/);assert.match(status.textContent,/Nada foi enviado/);
+ let blocked=false;listeners.submit({preventDefault(){blocked=true;}});assert(blocked);
+});
