@@ -2,7 +2,7 @@
 // Public commercial number in international format, only after owner confirmation.
 // Empty uses existing email transparently. No credentials or API tokens.
 (function(){
- const contactNumber='';
+ const contactNumber='5567981728730';
  const email='kappalink01@gmail.com';
  const whatsapp=/^55[1-9]\d9\d{8}$/.test(contactNumber);
  const plans={
