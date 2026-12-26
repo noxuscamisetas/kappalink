@@ -1,14 +1,16 @@
 /* Optional GA4 on the main landing only. No request text enters analytics. */
 (function () {
  'use strict';
- if (!['www.kappalink.com','kappalink.com'].includes(window.location.hostname)) return;
+ if (!['www.kappalink.com','kappalink.com','sites.kappalink.com'].includes(window.location.hostname)) {
+  const settings=document.getElementById('analyticsSettings');if(settings)settings.hidden=true;return;
+ }
  const ID='G-038DM4PDTG', KEY='kappalink_measurement_v1';
  let enabled=false,loaded=false;
  const seen=new Set();
  function saved(){try{return localStorage.getItem(KEY);}catch{return null;}}
  function save(value){try{localStorage.setItem(KEY,value);}catch{}}
  // Keep arbitrary query strings, hashes, form contents and referrer URLs out of GA.
- const cleanLocation='https://www.kappalink.com/';
+ const cleanLocation=window.location.hostname==='sites.kappalink.com'?'https://sites.kappalink.com/':'https://www.kappalink.com/';
  const params=new URLSearchParams(window.location.search);
  const allowed={utm_source:['instagram','google','facebook','whatsapp'],utm_medium:['organic_social','cpc','referral'],utm_campaign:['lancamento_kappalink','perfil_kappalink']};
  const campaign={};
@@ -28,7 +30,7 @@
   if(!['demo_cta','start_cta','example_open','demo_select','demo_complete','request_start','contact_intent'].includes(name))return;
   const safe={};
   if(['camisetas','festas','consultas'].includes(details.example))safe.example=details.example;
-  if(['email','copy'].includes(details.method))safe.method=details.method;
+  if(['email','copy','whatsapp'].includes(details.method))safe.method=details.method;
   const key=name+JSON.stringify(safe);if(seen.has(key))return;seen.add(key);
   gtag('event',name,{...safe,page_location:cleanLocation,page_referrer:'',...campaign});
  };

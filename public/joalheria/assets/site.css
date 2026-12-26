@@ -7,3 +7,12 @@
 
 /* Original CSS illustrations: no photographs or real artisan portfolio. */
 .photo{position:relative;background-image:none;background-color:#eee6d5;overflow:hidden;display:grid;place-items:center;isolation:isolate}.photo:before,.photo:after{content:"";position:absolute;width:42%;aspect-ratio:1;border:clamp(7px,1.5vw,15px) solid #b28d4e;border-radius:50%;box-shadow:inset 0 0 0 2px #f8edcc,0 18px 25px #6a4b2720;transform:rotate(-25deg);left:19%;top:28%}.photo:after{left:41%;top:36%;border-color:#d1b36b;z-index:1}.photo.chain:before{width:50%;height:66%;border-width:5px;top:14%;left:24%}.photo.chain:after{width:12%;top:69%;left:43%;border-width:5px}.photo.gold{background:#e4d5b4}.photo.workshop:before{border-color:#a78a61}.photo.workshop{background:#ede6d6}.hero-image .photo{aspect-ratio:1}.piece .photo{aspect-ratio:1}.hero-image:after{z-index:0;pointer-events:none}.hero-image .photo{z-index:1}
+
+/* Editorial photography paired with the artisan-inspired neutral palette. */
+.hero-jewel-photo,.piece-jewel-photo{display:block;width:100%;height:auto;object-fit:cover;border-radius:20px;position:relative;z-index:1}
+.hero-jewel-photo{aspect-ratio:1.05;box-shadow:0 14px 40px #72552a24}.piece-jewel-photo{aspect-ratio:1}
+.hero-image:after{border-radius:20px}.preview a{display:inline-block;margin-left:10px;font-weight:bold}
+.piece .photo,.workshop,.panel,.callout{border-radius:16px}.btn,.choice span{border-radius:9px}
+.hero .eyebrow{letter-spacing:1.5px}.btn:not(.secondary){background:#59442d;color:#fffaf0;border-color:#59442d}.btn:not(.secondary):hover{background:#40301f}
+.piece a{padding:7px 0;min-height:40px}.service{padding:16px 0}
+@media(max-width:760px){.hero-image{padding:0 12px 12px 0}.hero-image:after{inset:12px 0 0 12px}.hero h1{font-size:clamp(43px,10vw,59px)}}
