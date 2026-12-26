@@ -28,7 +28,7 @@
   if(!['demo_cta','start_cta','example_open','demo_select','demo_complete','request_start','contact_intent'].includes(name))return;
   const safe={};
   if(['camisetas','festas','consultas'].includes(details.example))safe.example=details.example;
-  if(['email','copy'].includes(details.method))safe.method=details.method;
+  if(['email','copy','whatsapp'].includes(details.method))safe.method=details.method;
   const key=name+JSON.stringify(safe);if(seen.has(key))return;seen.add(key);
   gtag('event',name,{...safe,page_location:cleanLocation,page_referrer:'',...campaign});
  };
