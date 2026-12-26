@@ -5,7 +5,7 @@ const fs=require('node:fs'),path=require('node:path'),assert=require('node:asser
 const root=path.resolve(__dirname,'..'),src=path.join(root,'public'),out=path.join(root,'dist-netlify-preview');
 const files=[
  'index.html','condicoes.html','privacidade.html','404.html',
- 'assets/global.css','assets/home-analytics.js','assets/home-contact.js','assets/home-relaunch.css','assets/home-showcase.css','assets/home-showcase.js','assets/kappalink-plant-shop.webp','assets/logos/kappalink-logo.png',
+ 'assets/global.css','assets/home-analytics.js','assets/home-contact.js','assets/home-relaunch.css','assets/home-hero.css','assets/home-hero.js','assets/hero-camisetas.webp','assets/hero-festas.webp','assets/home-showcase.css','assets/home-showcase.js','assets/kappalink-plant-shop.webp','assets/logos/kappalink-logo.png',
  'festalindapersonalizados/festalindapersonalizados-logo.jpg','festalindapersonalizados/img/modelo-1.jpg','noxuscamisetas/noxuscamisetas-logo.jpg','noxuscamisetas/img/modelo-1.jpg','guardauminstante/assets/chuva.jpg',
  'joalheria/index.html','joalheria/pedido.html','joalheria/assets/site.css','joalheria/assets/pedido.js','joalheria/assets/aliancas.webp',
  'academia/index.html','academia/pedido.html','academia/assets/site.css','academia/assets/pedido.js','academia/assets/academia.webp',
