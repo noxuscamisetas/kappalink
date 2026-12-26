@@ -25,7 +25,16 @@
 
 ## Antes de lançar
 
-- Confirmar número comercial e testar o encaminhamento real com o proprietário; o site não envia WhatsApp por conta própria.
-- Validar hospedagem e plano comercial da Vercel para a operação principal; não assumir que Hobby permite comércio.
+- Número comercial confirmado e configurado na prévia. Testar o encaminhamento real com o proprietário; o site não envia WhatsApp por conta própria. Há também contato direto sem formulário e alternativa por e-mail.
+- A equipe Vercel está no Hobby, limitado a uso pessoal/não comercial pelos [termos](https://vercel.com/legal/terms). Não lançar a oferta nem campanha paga nele. Opções: manter a estrutura existente com [Pro](https://vercel.com/pricing), após aprovação dos custos, ou testar hospedagem estática separada que permita comércio, como [Netlify Free](https://www.netlify.com/platform/). O plano gratuito tem limite de créditos e [pode pausar o site](https://docs.netlify.com/manage/billing/resume-paused-projects/). Para clientes, preferir titularidade própria e verificar limites e condições antes de prometer a publicação. Não migrar domínio, subdomínios, API ou dados legados sem testes e uma alternativa de reversão.
 - Confirmar preços/escopo de Negócios, termos finais e método de pagamento.
-- Verificar integração e dados de analytics (opt-in), custos e limites; campanha paga apenas com orçamento autorizado.
+- Google Analytics e Search Console estão conectados; a leitura de relatórios está bloqueada pelo limite de contas na integração gratuita. A inspeção do Search Console confirmou que a home de produção está indexada. Não declarar métricas que não foram lidas. Campanha paga apenas com orçamento autorizado.
+
+## Roteiro de atendimento inicial
+
+- Quando a pessoa inicia o contato: “Olá! Obrigado pelo interesse na KappaLink. O Essencial custa R$ 159,90 pela criação, sem mensalidade KappaLink. Para indicar a melhor página, qual é o seu negócio e o que seu cliente normalmente pergunta ou escolhe antes de fazer um pedido?”
+- Se o interessado já veio pelo formulário, aproveitar as respostas informadas, sem repetir perguntas. Se tiver interesse no Negócios, oferecer proposta, sem divulgar mensalidade ainda não confirmada.
+- Para preparar a proposta: descobrir o objetivo, o fluxo de contato, exemplos de produtos/serviços e se já há domínio ou hospedagem; confirmar com o responsável custos, prazo e condições. Não pedir acesso a redes sociais, senhas ou dados de cartões para qualificar uma venda.
+- Após aceitação escrita, confirmar cobrança via meio aprovado. O Nubank PJ é uma opção já utilizada no fluxo de outros produtos do projeto; confirmar com o proprietário antes de usá-lo para KappaLink.
+- Acompanhar apenas interessados que iniciaram o contato e autorizaram retorno. Não disparar mensagens frias em massa ou automatizar pelo WhatsApp Web. O primeiro contato é preparado pelo site e enviado pelo interessado; respostas humanas ou automações autorizadas por canal oficial são etapas distintas.
+- Registrar em ambiente privado somente o necessário: identificador do pedido, data, estágio (novo, qualificado, proposta, aprovado, pago, em produção, entregue, encerrado), valor acordado e próxima ação. Separar interesse, cobrança gerada, pagamento confirmado e entrega. Nunca registrar dados reais de compradores neste repositório público.

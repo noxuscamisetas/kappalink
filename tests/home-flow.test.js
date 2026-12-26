@@ -35,3 +35,17 @@ test('WhatsApp destination requires a valid configured number and carries the se
  assert(h.events.some(e=>e[0]==='contact_intent'&&e[1].method==='whatsapp'));assert(!h.events.some(e=>['purchase','generate_lead'].includes(e[0])));
  const invalid=harness('incorrect');invalid.valid();invalid.submit();assert.equal(new URL(invalid.window.location.href).protocol,'mailto:');
 });
+
+test('quick conversation and email fallback have valid voluntary destinations without required form fields',()=>{
+ const h=harness('5567999999999');const quick=h.get('quickContact');
+ assert.equal(new URL(quick.href).pathname,'/5567999999999');
+ assert(new URL(quick.href).searchParams.get('text').includes('quero saber mais'));
+ assert.equal(h.window.location.href,'');quick.listeners.click();
+ assert(h.events.some(e=>e[0]==='contact_intent'&&e[1].method==='whatsapp'));
+ const email=h.get('emailContact');assert.equal(email.hidden,false);
+ const url=new URL(email.href);assert.equal(url.protocol,'mailto:');
+ assert.equal(url.searchParams.get('body'),h.get('requestSummary').textContent);
+ email.listeners.click();assert(h.events.some(e=>e[0]==='contact_intent'&&e[1].method==='email'));
+ assert.equal(h.window.location.href,'');
+ const fallback=harness('');assert.equal(new URL(fallback.get('quickContact').href).protocol,'mailto:');assert.equal(fallback.get('emailContact').hidden,true);
+});
