@@ -1,14 +1,16 @@
 /* Optional GA4 on the main landing only. No request text enters analytics. */
 (function () {
  'use strict';
- if (!['www.kappalink.com','kappalink.com'].includes(window.location.hostname)) return;
+ if (!['www.kappalink.com','kappalink.com','sites.kappalink.com'].includes(window.location.hostname)) {
+  const settings=document.getElementById('analyticsSettings');if(settings)settings.hidden=true;return;
+ }
  const ID='G-038DM4PDTG', KEY='kappalink_measurement_v1';
  let enabled=false,loaded=false;
  const seen=new Set();
  function saved(){try{return localStorage.getItem(KEY);}catch{return null;}}
  function save(value){try{localStorage.setItem(KEY,value);}catch{}}
  // Keep arbitrary query strings, hashes, form contents and referrer URLs out of GA.
- const cleanLocation='https://www.kappalink.com/';
+ const cleanLocation=window.location.hostname==='sites.kappalink.com'?'https://sites.kappalink.com/':'https://www.kappalink.com/';
  const params=new URLSearchParams(window.location.search);
  const allowed={utm_source:['instagram','google','facebook','whatsapp'],utm_medium:['organic_social','cpc','referral'],utm_campaign:['lancamento_kappalink','perfil_kappalink']};
  const campaign={};
